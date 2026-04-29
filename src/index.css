@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #080808;
+    color: #F0EDE8;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    /* NO overflow-y restriction here — JS handles it per screen */
+  }
+
+  ::selection { background: rgba(201,168,76,0.25); color: #E8C96A; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.2); border-radius: 2px; }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 30s linear infinite; }
+.marquee-wrapper:hover .marquee-track { animation-play-state: paused; }
